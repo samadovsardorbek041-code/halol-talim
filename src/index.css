@@ -1,0 +1,135 @@
+@import '@fontsource-variable/geologica';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 33% 97%;
+    --foreground: 214 69% 9%;
+    --surface: 0 0% 100%;
+    --elevated: 0 0% 100%;
+    --muted: 214 30% 94%;
+    --muted-foreground: 215 18% 38%;
+    --border: 214 25% 88%;
+    --input: 214 25% 84%;
+    --ring: 221 83% 53%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 43 64% 52%;
+    --warning-foreground: 214 69% 9%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --accent: 221 83% 96%;
+    --accent-foreground: 221 83% 40%;
+    --shadow: 214 69% 9%;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 214 69% 9%;
+    --foreground: 213 45% 94%;
+    --surface: 215 66% 12%;
+    --elevated: 215 58% 16%;
+    --muted: 215 50% 15%;
+    --muted-foreground: 214 24% 66%;
+    --border: 214 40% 22%;
+    --input: 214 38% 26%;
+    --ring: 217 91% 60%;
+    --primary: 221 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --success: 160 70% 45%;
+    --success-foreground: 214 69% 9%;
+    --warning: 45 70% 58%;
+    --warning-foreground: 214 69% 9%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --accent: 221 60% 20%;
+    --accent-foreground: 217 91% 80%;
+    --shadow: 220 80% 2%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
+  h1, h2, h3, h4 {
+    @apply font-semibold tracking-tight text-foreground;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: hsl(221 83% 53% / 0.22);
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shisha (glassmorphism) sirt — navbar va suzuvchi panellar uchun */
+  .glass {
+    @apply border border-white/40 bg-white/70 backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-navy-800/60;
+  }
+  /* Gradient chegarali karta (faqat urg‘u kerak bo‘lgan joyda) */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--surface));
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(37 99 235 / 0.55), rgb(16 185 129 / 0.35) 45%, rgb(212 175 55 / 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-muted;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.06), transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}

@@ -1,0 +1,15 @@
+# Netlify: yo‘naltirish va xavfsizlik sarlavhalari public/_redirects va public/_headers fayllarida.
+# Server funksiyalari: netlify/functions (api — /api/* va /media/*, retention — kunlik tozalash).
+# Ma’lumotlar bazasi: Netlify Database (@netlify/database paketi borligi sababli avtomatik yaratiladi),
+# migratsiyalar: netlify/database/migrations — har deployda avtomatik qo‘llanadi.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # pg ichida ixtiyoriy "pg-native" importi bor — paketlar bundlega qo‘shilmasdan, node_modules’dan olinadi
+  external_node_modules = ["pg", "@netlify/database"]
